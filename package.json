@@ -1,5 +1,5 @@
 {
-  "name": "extract-icons",
+  "name": "extract-svg-icons",
   "version": "0.0.0",
   "description": "Extract SVG icons from IconPark or iconfont projects",
   "type": "module",
