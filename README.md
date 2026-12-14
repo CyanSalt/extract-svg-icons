@@ -14,13 +14,13 @@ pnpm add -D extract-icons
 ## Usage
 
 ```js
-import { fromIconParkReactPackage } from 'extract-icons'
+import { fromIconParkReactPackage, fromSVGSymbolScript } from 'extract-icons'
 
 // from IconPark hosted npm package
 const icons = await fromIconParkReactPackage('/path/to/icon-park')
 
-// from iconfont hosted script
-const icons = await fromIconParkSVGSymbolScript('// script content')
+// from IconPark or iconfont hosted script
+const icons = await fromSVGSymbolScript('// script content')
 ```
 
 ### Converts to Iconify JSON

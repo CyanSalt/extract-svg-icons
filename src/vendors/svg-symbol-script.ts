@@ -14,7 +14,7 @@ function findStringLiteral(program: Program, callback: (value: string) => boolea
   return found
 }
 
-export async function fromIconParkSVGSymbolScript(script: string): Promise<Record<string, string>> {
+export async function fromSVGSymbolScript(script: string): Promise<Record<string, string>> {
   const { program } = await parse('icons.js', script, { sourceType: 'script' })
   const markup = findStringLiteral(program, value => value.startsWith('<svg'))
   if (!markup) return {}
