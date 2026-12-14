@@ -183,7 +183,10 @@ export async function fromIconParkReactPackage(root: string): Promise<Record<str
   function render(node: CallExpression): XMLNode {
     const tag = (node.arguments[0] as StringLiteral).value
     const props = toValue(resolveNode(bindings, node.arguments.at(1)))
-    const attrs = mapKeys(toAttrs(props), (value, name) => find(svg, name).attribute)
+    const attrs = mapKeys(
+      omitBy(toAttrs(props), value => value === undefined),
+      (value, name) => find(svg, name).attribute,
+    )
     const children = node.arguments.slice(2)
       .flatMap(child => getRenderFunctionCalls(bindings, child))
       .map(child => render(child))
