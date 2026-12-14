@@ -1,0 +1,13 @@
+{
+  "extends": "@cyansalt/tsconfig",
+  "compilerOptions": {
+    "composite": true
+  },
+  "include": [
+    "*.config.js",
+    "*.config.ts"
+  ],
+  "references": [
+    { "path": "./tsconfig.lib.json" }
+  ]
+}
