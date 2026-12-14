@@ -1,5 +1,41 @@
-# iconify-them
+# extract-icons
 
-[![npm](https://img.shields.io/npm/v/iconify-them.svg)](https://www.npmjs.com/package/iconify-them)
+[![npm](https://img.shields.io/npm/v/extract-icons.svg)](https://www.npmjs.com/package/extract-icons)
+[![AI Declaration: pair](https://img.shields.io/badge/䷼%20AI--DECLARATION-pair-ffedd5?labelColor=ffedd5)](./AI-DECLARATION.md)
 
-Convert IconPark or iconfont projects to Iconify icon sets.
+Extract SVG icons from IconPark or iconfont projects.
+
+## Installation
+
+```shell
+pnpm add -D extract-icons
+```
+
+## Usage
+
+```js
+import { fromIconParkReactPackage } from 'extract-icons'
+
+// from IconPark hosted npm package
+const icons = await fromIconParkReactPackage('/path/to/icon-park')
+
+// from iconfont hosted script
+const icons = await fromIconParkSVGSymbolScript('// script content')
+```
+
+### Converts to Iconify JSON
+
+```js
+import { blankIconSet, cleanupSVG, SVG } from '@iconify/tools'
+import { fromIconParkReactPackage } from 'extract-icons'
+
+const icons = await fromIconParkReactPackage('/path/to/icon-park')
+
+const set = blankIconSet('icon-park')
+for (const [name, value] of Object.entries(icons)) {
+  const svg = new SVG(value)
+  cleanupSVG(svg)
+  set.fromSVG(name, svg)
+}
+return set.export()
+```
