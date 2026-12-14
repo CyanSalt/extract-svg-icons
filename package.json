@@ -23,12 +23,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/CyanSalt/iconify-them.git"
+    "url": "git+https://github.com/CyanSalt/extract-svg-icons.git"
   },
   "bugs": {
-    "url": "https://github.com/CyanSalt/iconify-them/issues"
+    "url": "https://github.com/CyanSalt/extract-svg-icons/issues"
   },
-  "homepage": "https://github.com/CyanSalt/iconify-them#readme",
+  "homepage": "https://github.com/CyanSalt/extract-svg-icons#readme",
   "keywords": [
     "icon",
     "svg",
